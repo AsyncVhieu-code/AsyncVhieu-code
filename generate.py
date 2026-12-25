@@ -34,7 +34,7 @@ def fetch():
           repositories(first:50,after:$c,ownerAffiliations:OWNER,isFork:false,
           orderBy:{field:PUSHED_AT,direction:DESC}){pageInfo{hasNextPage endCursor}
           nodes{stargazerCount forkCount
-          languages(first:10){edges{size node{name}}}
+          languages(first:100){edges{size node{name}}}
           defaultBranchRef{target{... on Commit{history(first:4,author:{id:$id}){
           nodes{messageHeadline committedDate}}}}}}}}}""",
           u=USER, c=cur, id=u["id"])["user"]["repositories"]
